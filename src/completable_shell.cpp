@@ -238,37 +238,6 @@ bool completable_shell(std::vector<std::string> const & commands, bool show_timi
                           << duration.count() << " nanoseconds";
             std::cout << std::endl;
         }
-        else if (terms[0] == ":def")
-        {
-            if (terms.size() < 2)
-                continue;
-
-            std::cout << "       [";
-            auto start = std::chrono::steady_clock::now();
-            index = matchmaker::lookup(line.substr(5).c_str(), &found);
-            if (index == matchmaker::count())
-            {
-                std::cout << matchmaker::count() << "], (would be new last word)" << std::endl;
-                continue;
-            }
-            int const * def{nullptr};
-            int def_count{0};
-            matchmaker::definition(index, &def, &def_count);
-            auto stop = std::chrono::steady_clock::now();
-            auto duration = std::chrono::duration_cast<std::chrono::nanoseconds>(stop - start);
-            std::cout << index << "] :  '" << matchmaker::at(index, nullptr) << "' ";
-            if (!found)
-                std::cout << "(index if existed) ";
-            std::cout << " def: ";
-            for (int j = 0; j < def_count; ++j)
-                std::cout << " " << matchmaker::at(def[j], nullptr);
-            if (def_count == 0)
-                std::cout << " NONE AVAILABLE";
-            if (show_timing)
-                std::cout << "\n       -------> lookup + definition retrieval time: "
-                          << duration.count() << " nanoseconds";
-            std::cout << std::endl;
-        }
         else if (terms[0] == ":itl")
         {
             if (terms.size() < 3)

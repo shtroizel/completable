@@ -38,7 +38,6 @@
     X(is_used_in_book, bool, (int, int))                                                         \
     X(synonyms, void, (int, int const * *, int *))                                               \
     X(antonyms, void, (int, int const * *, int *))                                               \
-    X(definition, void, (int, int const * *, int *))                                             \
     X(embedded, void, (int, int const * *, int *))                                               \
     X(locations, void, (int, int const * *, int const * *, int const * *, int const * *, int *)) \
     X(complete, void, (char const *, int *, int *))                                              \
@@ -354,19 +353,6 @@ namespace matchmaker
         }
 
         (*shim_antonyms)(index, ant_array, count);
-    }
-
-
-    void definition(int index, int const * * def, int * count)
-    {
-        if (nullptr == shim_definition)
-        {
-            *def = nullptr;
-            *count = 0;
-            return;
-        }
-
-        (*shim_definition)(index, def, count);
     }
 
 

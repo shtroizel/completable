@@ -8,6 +8,10 @@ release is tagged vX.Y.Z.
 
 ## [Unreleased]
 
+### Removed
+- The `:def` shell command and the shell_def_spelling test: matchmaker no longer has mm_definition().
+  completable doesn't ask a library for that function, so it loads libraries with it and without it
+
 ## [1.6.0] - 2026-11-19
 
 ### Added

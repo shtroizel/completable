@@ -137,12 +137,6 @@ if(NOT matchmaker_DL STREQUAL "ON" OR completable_test_library)
             TIMEOUT 60 PASS_REGULAR_EXPRESSION "\\[ *0\\]" FAIL_REGULAR_EXPRESSION "\\[ *-[0-9]"
         )
     endforeach()
-
-    add_test(NAME shell_def_spelling COMMAND completable ${library_args} -c ":def run")
-    set_tests_properties(
-        shell_def_spelling PROPERTIES
-        TIMEOUT 60 PASS_REGULAR_EXPRESSION "definition retrieval"
-    )
 endif()
 
 find_package(Python3 COMPONENTS Interpreter)
