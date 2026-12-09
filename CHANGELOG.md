@@ -8,7 +8,15 @@ release is tagged vX.Y.Z.
 
 ## [Unreleased]
 
+### Changed
+- Pinned to matchmaker's dev branch, which builds a base, the file that lists the datasets and the books
+  a library is built from (`--base=<file>`, which a build from nothing needs), and installs every library
+  under the same names. The README's examples name the base to build, and its quick example builds
+  matchmaker's base `q` into directories of its own and names it with `-m`
+
 ### Removed
+- `-q` in build_and_install.py, with the cmake option `q`: it picked the `matchmaker_q` that a matchmaker
+  built with `-q` installed as. `-m` picks the matchmaker to link by its path
 - The `:def` shell command and the shell_def_spelling test: matchmaker no longer has mm_definition().
   completable doesn't ask a library for that function, so it loads libraries with it and without it
 
