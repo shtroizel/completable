@@ -7,11 +7,7 @@
 #ifdef MM_DYNAMIC_LOADING
     #include <dlfcn.h>
 #else
-    #ifdef Q_ONLY
-        #include <matchmaker_q/matchmaker.h>
-    #else
-        #include <matchmaker/matchmaker.h>
-    #endif
+    #include <matchmaker/matchmaker.h>
 #endif
 
 

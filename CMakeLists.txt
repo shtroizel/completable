@@ -10,10 +10,6 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-dangling-reference")
 endif()
 
-if(q)
-    add_definitions(-DQ_ONLY)
-endif()
-
 if(EXISTS /etc/gentoo-release)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -ltinfo")
 endif()
@@ -149,6 +145,15 @@ add_test(
         --build_dir=b --install_dir=i --matchmaker_dir=m -h
 )
 set_tests_properties(build_script_long_values PROPERTIES TIMEOUT 60)
+
+# every matchmaker installs under the same names, so build_and_install.py has no -q to pick one by
+add_test(
+    NAME build_script_refuses_q
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/build_and_install.py -q -h
+)
+set_tests_properties(build_script_refuses_q PROPERTIES
+    TIMEOUT 60 PASS_REGULAR_EXPRESSION "^option -q not recognized"
+)
 
 if(NOT matchmaker_DL STREQUAL "ON")
     add_test(

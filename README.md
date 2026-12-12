@@ -17,17 +17,20 @@ matchmaker/scripts/build_and_install.py -h
 ```
 scripts/build_and_install.py -h
 ```
-### EXAMPLE: build q only (quick)
-```
-matchmaker/scripts/build_and_install.py -q
-scripts/build_and_install.py -q -i ../install_q
-install_q/bin/completable
-```
 ### EXAMPLE: entire dictionary
 ```
-matchmaker/scripts/build_and_install.py
+matchmaker/scripts/build_and_install.py --base=matchmaker/data_reader/bases/all
 scripts/build_and_install.py
 install/bin/completable
+```
+### EXAMPLE: the base q (quick)
+matchmaker builds a base, the file that lists the datasets and the books a library is built from, and
+`q` is a small one. Every matchmaker installs under the same names, so this one gets directories of its
+own, and `-m` tells completable which matchmaker to link:
+```
+matchmaker/scripts/build_and_install.py --base=matchmaker/data_reader/bases/q -b build_q -i ../install_q
+scripts/build_and_install.py -b build_q -i ../install_q -m $PWD/matchmaker/install_q/lib/matchmaker/cmake
+install_q/bin/completable
 ```
 ## shell mode without curses
 Press `$` in completable to open its shell, or skip curses with these options (`-h` lists them all):
